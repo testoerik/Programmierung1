@@ -1,10 +1,15 @@
-
+/**
+ * @author: Erik Hagmüller
+ * the class SudokuGame contains the entire logic of a sudoku game.
+ * e.g. are only numbers between 1 and 9 in a 3x3 grid ? Are there any number conflicts in a row or in a column (same numbers in a row / column) ?
+ * in this class we don't have to worry, if the number is bigger than 10 or less than 0. Our sudokuField class handles it already.
+ */
 public class SudokuGame {
 	/**
 	 * private attribute which tells the complexity of the Sudoku. The smaller
 	 * startValues, the more complex the Sudoku game.
 	 */
-	private int numberOfstartValues;
+	private int numberOfStartValues;
 
 	/**
 	 * private attribute which is a two-dimensional array (9x9).
@@ -26,7 +31,7 @@ public class SudokuGame {
 		 * initialize startValues.
 		 * 
 		 */
-		this.numberOfstartValues = 0;
+		this.numberOfStartValues = 0;
 		/**
 		 * initialize the Sudoku-grid. in order to do that, we have to initialize a 2
 		 * dimensional Array. Next, we have to fill the array with Sudoku-field objects.
@@ -69,7 +74,7 @@ public class SudokuGame {
 	 * getter method for the start values.
 	 */
 	public int getNumberOfStartValues() {
-		return this.numberOfstartValues;
+		return this.numberOfStartValues;
 
 	}
 
@@ -78,9 +83,17 @@ public class SudokuGame {
 	 */
 	public void setStartValue(int row, int col, int number) {
 		/** the start value should be fixed, so we need to call this constructor. */
+		if ((row >= 0 && row < 9) && (col >= 0 && col < 9) && !this.grid[row][col].isFixed()) {
 		this.grid[row][col] = new SudokuField(number);
-		/** increment the variable numberOfStartValues */
-		numberOfstartValues++;
+		/**
+		 * before we increment numberOfStartValues we need to check if the number was
+		 * successfully registered in the Sudoku grid. Therefore we need to check if the
+		 * registered number at the given position is fixed.
+		 */
+		}
+		if (this.grid[row][col].isFixed()) {
+			numberOfStartValues++;
+		}
 	}
 
 	/**
@@ -92,8 +105,8 @@ public class SudokuGame {
 	 */
 	public void insert(int row, int col, int num) {
 		// Alle Bedingungen überprüfen
-		if (row >= 0 && row < 9 && col >= 0 && col < 9 && num >= 1 && num <= 9) {
-			this.grid[row][col].setValue(num); // wenn erfüllt, dann eintragen
+		if (row >= 0 && row < 9 && col >= 0 && col < 9) {
+			this.grid[row][col].setValue(num);
 		}
 	}
 
@@ -105,7 +118,7 @@ public class SudokuGame {
 	 * @param col die Spalte der gegebenen Position
 	 * @return true, wenn in der Zeile derselbe Wert nochmals vorkommt
 	 */
-	public boolean conflictInRow(int row, int col) {
+	private boolean conflictInRow(int row, int col) {
 		// Lies die Zahl an der gegeben Position
 		int zahl = this.grid[row][col].getValue();
 		if (zahl > 0) { // Feld muss ausgefüllt sein
@@ -129,7 +142,7 @@ public class SudokuGame {
 	 * @param col die Spalte der gegebenen Position
 	 * @return true, wenn in der Spalte derselbe Wert nochmals vorkommt
 	 */
-	public boolean conflictInColumn(int row, int col) {
+	private boolean conflictInColumn(int row, int col) {
 		// Lies die Zahl an der gegeben Position
 		int zahl = this.grid[row][col].getValue();
 		if (zahl > 0) { // Feld muss ausgefüllt sein
@@ -154,7 +167,7 @@ public class SudokuGame {
 	 * @param col  die Spalte der gegebenen Position
 	 * @return true, wenn im 3x3-Quadrat derselbe Wert nochmals vorkommt
 	 */
-	public boolean conflictInSquare(int row, int col) {
+	private boolean conflictInSquare(int row, int col) {
 		// Lies die Zahl an der gegeben Position
 		int zahl = this.grid[row][col].getValue();
 		if (zahl > 0) { // Feld muss ausgefüllt sein
@@ -185,7 +198,7 @@ public class SudokuGame {
 	 * @param col  die Spalte der gegebenen Position
 	 * @return true, falls ein Konflikt besteht
 	 */
-	public boolean anyConflict(int row, int col) {
+	private boolean anyConflict(int row, int col) {
 		// Prüfe, ob mind. einer der Konflikte besteht
 		return conflictInRow(row, col) || conflictInColumn(row, col) || conflictInSquare(row, col);
 	}
@@ -202,14 +215,17 @@ public class SudokuGame {
 	 * @return true, falls Eintragung erfolgreich, ansonsten false.
 	 */
 	public boolean tryNumber(int row, int col, int zahl) {
-		insert(row, col, zahl);
-		if (anyConflict(row, col)) {
-			// Lösche Zahl wieder, falls Konflikt
-			this.grid[row][col] = new SudokuField();
-			return false;
+		/** we have to make sure that the field has not a fixed value. */
+		if (((row >= 0 && row < 9) && (col >= 0 && col < 9) && (zahl > 0 && zahl <= 9)) && !(this.grid[row][col].isFixed())) {
+			insert(row, col, zahl);
+			if (anyConflict(row, col)) {
+				this.grid[row][col] = new SudokuField();
+				return false;
+			} else {
+				return true;
+			}
 		} else {
-
-			return true;
+			return false;
 		}
 	}
 }

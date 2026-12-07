@@ -23,13 +23,11 @@ public class SudokuApp {
 		for (int row = 0; row < 9; row++) {
 
 			for (int col = 0; col < 9; col++) {
-
-				for (int num = 1; num < 10; num++) {
-
+				for (int num = 1; num <= 9; num++) {
 					if (sudokuGame1.tryNumber(row, col, num)) {
-						sudokuGame1.insert(row, col, num);
 						break;
-
+					} else {
+						continue;
 					}
 				}
 			}

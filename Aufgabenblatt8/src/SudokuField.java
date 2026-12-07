@@ -1,5 +1,8 @@
 /**
- * Repraesentiert ein Feld in einem Sudoku-Gitter. Musterloesung von Blatt 6.
+ * this class models a single 1x1 sudoku field.
+ * it contains all the logic of a single sudoku field.
+ * e.g. is the number greater than 0 and less than 10 ? Does a field contains a fixed value ?
+ * the user can also set values.
  * 
  * @author Tobias Lauer
  */
@@ -22,10 +25,9 @@ public class SudokuField {
 	 * @param number der eingetragene Wert
 	 */
 	SudokuField(int number) {
-		this();
 		if (number > 0 && number < 10) {
 			this.value = number;
-			fixedValue = true;
+			this.fixedValue = true;
 		}
 	}
 

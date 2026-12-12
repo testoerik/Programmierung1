@@ -15,17 +15,16 @@ public class Backware extends Produkt {
 	
 	@Override
 	double berechnePreis() {
-		double grundPreis = getGrundpreis();
+		
 		if (aufgebacken) {
-			grundPreis += 0.30;
-			return grundPreis;
+			this.grundpreis += 0.30;
+			return this.grundpreis;
 		}
-		return grundPreis;
+		return this.grundpreis;
 	}
 	
 	@Override
 	String zubereiten() {
-		String name = getName();
-		return "Backware "+name+" wird im Ofen aufgebacken.";
+		return "Backware "+this.name+" wird im Ofen aufgebacken.";
 	}
 }

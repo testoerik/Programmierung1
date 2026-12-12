@@ -2,16 +2,8 @@
  * @author: Erik Hagmüller
  */
 public abstract class Produkt {
-	private String name;
-	private double grundpreis;
-	
-	public String getName() {
-		return name;
-	}
-
-	public double getGrundpreis() {
-		return grundpreis;
-	}
+	protected String name;
+	protected double grundpreis;
 	
 	/**constructor.*/
 	public Produkt(String name, double grundpreis) {

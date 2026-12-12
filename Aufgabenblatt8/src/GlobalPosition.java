@@ -39,14 +39,15 @@ public record GlobalPosition(double latitude, double longitude) {
 	/**
 	 * returns true, if and only if both object represent the same point on earth.
 	 * in order to do that, we use the isNorthOf() and isEastOf() methods.
-	 *@override
 	 */
-	public boolean equals(Object other) {
+	 @Override
+	 public boolean equals(Object other) {
 		if (other instanceof GlobalPosition otherPos) {
 			if ((this.isNorthOf(otherPos) || otherPos.isNorthOf(this)) && ((this.isNorthOf(otherPos) || otherPos.isNorthOf(otherPos)))) {
 				return false;
 			}
+			return true;
 		}
-		return true;
+		return false;
 	}
 }

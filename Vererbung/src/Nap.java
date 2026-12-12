@@ -1,4 +1,4 @@
 
-public class Nap {
+public class Nap extends Event {
 
 }

@@ -3,21 +3,38 @@
  */
 public abstract class Produkt {
 	protected String name;
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public double getGrundpreis() {
+		return grundpreis;
+	}
+
+	public void setGrundpreis(double grundpreis) {
+		this.grundpreis = grundpreis;
+	}
+
 	protected double grundpreis;
-	
-	/**constructor.*/
+
+	/** constructor. */
 	public Produkt(String name, double grundpreis) {
 		this.name = name;
 		this.grundpreis = grundpreis;
 	}
-	
+
 	public void druckeInfo() {
-		System.out.println("[name="+this.name+", grundpreis="+this.grundpreis+']');
+		System.out.printf("[Name=" + this.name + ", Gesamtpreis=%.2f]", berechnePreis());
 	}
-	
-	/**two abstract methods*/
+
+	/** two abstract methods */
 	//
-	abstract double berechnePreis();
-	
-	abstract String zubereiten();
+	public abstract double berechnePreis();
+
+	public abstract void zubereiten();
 }

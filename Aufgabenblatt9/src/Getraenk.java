@@ -11,8 +11,8 @@ public class Getraenk extends Produkt {
 	}
 	
 	@Override
-	public String zubereiten() {
-		return "Getränk "+this.name+" ("+this.groesse+") wird frisch gezapft/aufgebrüht.";
+	public void zubereiten() {
+		System.out.println("Getränk "+this.name+" ("+this.groesse+") wird frisch gezapft/aufgebrüht.");
 	}
 	
 	@Override
@@ -20,11 +20,9 @@ public class Getraenk extends Produkt {
 		
 		switch (this.groesse) {
 		case Mittel:
-			this.grundpreis += 0.50;
-			break;
+			return this.grundpreis + 0.50;
 		case Gross:
-			this.grundpreis += 1.0;
-			break;
+			return this.grundpreis + 1.0;
 		default:
 			break;
 		}

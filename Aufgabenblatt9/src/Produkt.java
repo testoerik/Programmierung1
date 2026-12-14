@@ -29,7 +29,7 @@ public abstract class Produkt {
 	}
 
 	public void druckeInfo() {
-		System.out.printf("[Name=" + this.name + ", Gesamtpreis=%.2f]", berechnePreis());
+		System.out.printf("[Name=" + this.name + ", Gesamtpreis=%.2f]\n", berechnePreis());
 	}
 
 	/** two abstract methods */

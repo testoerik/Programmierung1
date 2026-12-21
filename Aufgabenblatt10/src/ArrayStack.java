@@ -23,13 +23,13 @@ public class ArrayStack implements StringStack {
 		if (currentSize == this.elements.length) {
 			String temp1 = this.elements[0];
 			this.elements[0] = element;
-			
+
 			for (int i = 1; i < this.elements.length; i++) {
 				String temp2 = this.elements[i];
 				this.elements[i] = temp1;
 				temp1 = temp2;
 			}
-			
+
 		} else {
 			this.elements[this.currentSize] = element;
 			this.currentSize++;
@@ -49,7 +49,7 @@ public class ArrayStack implements StringStack {
 
 	@Override
 	public String top() {
-		if (isEmpty()) { 
+		if (isEmpty()) {
 			return null;
 		}
 		return this.elements[this.currentSize - 1];

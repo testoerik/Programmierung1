@@ -5,7 +5,7 @@ public class BrowserHistory {
 
 	public static void main(String[] args) {
 		StringStack history = new ArrayStack(20);
-		
+
 		while (true) {
 			String userInput = In.readString("Bitte geben Sie eine Web-Addresse ein: ");
 			if (userInput.equals("back")) {
@@ -16,9 +16,9 @@ public class BrowserHistory {
 			if (history.isEmpty()) {
 				System.out.println("Keine Historie mehr verfügbar");
 			} else {
-				System.out.println("Aufgerufene Seite: "+history.top());
+				System.out.println("Aufgerufene Seite: " + history.top());
 			}
-		} 	
+		}
 
 	}
 

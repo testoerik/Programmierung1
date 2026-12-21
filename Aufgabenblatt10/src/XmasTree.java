@@ -20,6 +20,10 @@ public class XmasTree {
 		// (1) Baumkrone ausgeben
 		System.out.println(treeTop(size));
 
+		System.out.println(indent(3));
+
+		System.out.println(bottomRow(4));
+
 		// (2) TODO: Teil (d): Baumstamm ausgeben
 
 	}
@@ -32,17 +36,23 @@ public class XmasTree {
 	 */
 	private static String treeWithLoops(int n) {
 		String tree = "";
-		String whiteSpace = " ";
-		for (int k = 0; k < n; k++) {
-			for (int i = (n - 1); i >= 0; i--) {
-				tree += whiteSpace;
+		for (int leaves = 1, indentation = n - 1; leaves <= n; leaves++, indentation--) {
+
+			for (int i = 0; i < indentation; i++) {
+				tree += ' ';
 			}
-			tree += "a";
-			n--;
+			for (int leftLeave = 0; leftLeave < leaves; leftLeave++) {
+				tree += '/';
+			}
+			for (int rightLeave = 0; rightLeave < leaves; rightLeave++) {
+				tree += '\\';
+			}
+			tree += '\n';
 		}
-
-		// TODO: (2) Baumstamm mit Schleife
-
+		for (int trunk = n - 1; trunk > 0; trunk--) {
+			tree += ' ';
+		}
+		tree += "||";
 		return tree;
 	}
 
@@ -55,7 +65,12 @@ public class XmasTree {
 	private static String indent(int n) {
 		String s = "";
 
-		// TODO: Teil (a)
+		// base case
+		if (n < 1) {
+			return " ";
+		} else {
+			s += " " + indent(n - 1);
+		}
 
 		return s;
 	}
@@ -69,8 +84,13 @@ public class XmasTree {
 	 */
 	private static String bottomRow(int n) {
 		String s = "";
-
-		// TODO: Teil (b)
+		// nicht mehr weitergekommen
+		// base case
+		if (n == 4) {
+			s += "\\";
+		} else {
+			s += "/" + bottomRow((2 * n) - 1);
+		}
 
 		return s;
 	}

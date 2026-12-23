@@ -1,3 +1,4 @@
+package stack;
 /**
  * @author: Erik Hagmüller
  * an interface StringStack which only declares the methods without implementing them.

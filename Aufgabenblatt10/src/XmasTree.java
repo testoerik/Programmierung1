@@ -1,3 +1,5 @@
+
+
 /**
  * Zeichnet einen Tannenbaum gegebener Groesse ohne die Verwendung von
  * Schleifen, sondern mittels Rekursion.
@@ -19,9 +21,9 @@ public class XmasTree {
 		// Ausgabe mit Rekursion
 		// (1) Baumkrone ausgeben
 		System.out.println(treeTop(size));
-
-		System.out.println(indent(3));
-
+		
+		System.out.println(indent(4));
+		
 		System.out.println(bottomRow(4));
 
 		// (2) TODO: Teil (d): Baumstamm ausgeben
@@ -36,8 +38,7 @@ public class XmasTree {
 	 */
 	private static String treeWithLoops(int n) {
 		String tree = "";
-		for (int leaves = 1, indentation = n - 1; leaves <= n; leaves++, indentation--) {
-
+		for (int leaves = 1, indentation = (n - 1); leaves <= n; leaves++, indentation--) {
 			for (int i = 0; i < indentation; i++) {
 				tree += ' ';
 			}
@@ -49,7 +50,8 @@ public class XmasTree {
 			}
 			tree += '\n';
 		}
-		for (int trunk = n - 1; trunk > 0; trunk--) {
+
+		for (int j = 1; j < n; j++) {
 			tree += ' ';
 		}
 		tree += "||";
@@ -67,7 +69,7 @@ public class XmasTree {
 
 		// base case
 		if (n < 1) {
-			return " ";
+			return "";
 		} else {
 			s += " " + indent(n - 1);
 		}
@@ -84,15 +86,13 @@ public class XmasTree {
 	 */
 	private static String bottomRow(int n) {
 		String s = "";
-		// nicht mehr weitergekommen
-		// base case
-		if (n == 4) {
-			s += "\\";
+		if (n == 1) {
+			return "/\\";
 		} else {
-			s += "/" + bottomRow((2 * n) - 1);
+			s = '/' + bottomRow(n - 1) + '\\';
+			return s;
 		}
-
-		return s;
+		
 	}
 
 	/**
@@ -104,7 +104,7 @@ public class XmasTree {
 	private static String treeTop(int n) {
 		String s = "";
 
-		// TODO: Teil (c)
+		
 
 		return s;
 	}
